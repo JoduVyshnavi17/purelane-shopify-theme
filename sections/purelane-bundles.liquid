@@ -1,0 +1,92 @@
+<section class="sec" id="bundles" data-scene="3">
+  <div class="wrap">
+    <div class="glass sec-pad rv" style="margin-bottom:16px">
+      <div class="panel-head" style="margin-bottom:0">
+        <span class="kicker">{{ section.settings.kicker }}</span>
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        <p class="lede" style="margin:0 auto">{{ section.settings.description }}</p>
+      </div>
+    </div>
+    <div class="tiers">
+      {% for block in section.blocks %}
+        <article class="glass tier {% if block.settings.featured %}best{% endif %} rv" {{ block.shopify_attributes }}>
+          <span class="tag">{{ block.settings.label }}</span>
+          <div class="purelane-bundle-products">
+            {% for i in (1..5) %}
+              {% assign key = 'product_' | append: i %}
+              {% assign p = block.settings[key] %}
+              {% if p != blank and p.featured_image %}
+                {{ p.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', widths: '80,120,140', alt: p.title }}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="qty">{{ block.settings.quantity }}<small>Products</small></div>
+          <div class="price">₹{{ block.settings.price }} <s>₹{{ block.settings.compare_price }}</s></div>
+          <p class="body-s" style="font-size:12px">{{ block.settings.per_product }}</p>
+          <ul>
+            {% for i in (1..3) %}
+              {% assign feature_key = 'feature_' | append: i %}
+              {% assign feature = block.settings[feature_key] %}
+              {% if feature != blank %}<li>✓ {{ feature }}</li>{% endif %}
+            {% endfor %}
+          </ul>
+          <div class="purelane-bundle-picker">
+            {% for i in (1..5) %}
+              {% assign key = 'product_' | append: i %}
+              {% assign p = block.settings[key] %}
+              {% if p != blank %}
+                <select data-purelane-bundle-select aria-label="Choose product {{ i }}">
+                  {% assign product = p %}
+                  {% for variant in product.variants %}
+                    <option value="{{ variant.id }}">{{ product.title }}{% unless variant.title == 'Default Title' %} — {{ variant.title }}{% endunless %}</option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <button class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %} purelane-combo-button" type="button" data-purelane-bundle-select-submit>
+            {{ block.settings.button_label }}{% if block.settings.featured %} →{% endif %}
+          </button>
+          <div class="purelane-combo-message" aria-live="polite"></div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name":"Purelane bundles",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"Build your bundle"},
+    {"type":"text","id":"heading","label":"Heading","default":"One box. Every room."},
+    {"type":"textarea","id":"description","label":"Description","default":"Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."}
+  ],
+  "blocks":[
+    {"type":"tier","name":"Bundle tier","settings":[
+      {"type":"text","id":"label","label":"Label","default":"Most popular"},
+      {"type":"number","id":"quantity","label":"Quantity","default":3},
+      {"type":"text","id":"price","label":"Bundle price","default":"499"},
+      {"type":"text","id":"compare_price","label":"Compare price","default":"897"},
+      {"type":"text","id":"per_product","label":"Per product line","default":"Flat ₹166 per product"},
+      {"type":"product","id":"product_1","label":"Product 1"},
+      {"type":"product","id":"product_2","label":"Product 2"},
+      {"type":"product","id":"product_3","label":"Product 3"},
+      {"type":"product","id":"product_4","label":"Product 4"},
+      {"type":"product","id":"product_5","label":"Product 5"},
+      {"type":"text","id":"feature_1","label":"Feature 1","default":"Pick your products"},
+      {"type":"text","id":"feature_2","label":"Feature 2","default":"Free shipping across India"},
+      {"type":"text","id":"feature_3","label":"Feature 3","default":"One flat price"},
+      {"type":"checkbox","id":"featured","label":"Featured tier","default":false},
+      {"type":"text","id":"button_label","label":"Button","default":"Build this box"}
+    ]}
+  ],
+  "presets":[
+    {"name":"Purelane bundles","blocks":[
+      {"type":"tier","settings":{"label":"Starter","quantity":2,"price":"349","compare_price":"598","per_product":"Flat ₹174 per product","featured":false}},
+      {"type":"tier","settings":{"label":"Most popular","quantity":3,"price":"499","compare_price":"897","per_product":"Flat ₹166 per product","featured":true}},
+      {"type":"tier","settings":{"label":"Whole home","quantity":5,"price":"799","compare_price":"1495","per_product":"Flat ₹160 per product","featured":false}}
+    ]}
+  ]
+}
+{% endschema %}

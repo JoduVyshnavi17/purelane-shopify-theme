@@ -1,0 +1,51 @@
+<section class="sec revband" id="reviews" data-scene="1">
+  <div class="wrap">
+    <div class="revhead rv">
+      <span class="kicker">{{ section.settings.kicker }}</span>
+      <span class="agg"><span class="st">★★★★★</span> <b>{{ section.settings.rating }}</b> {{ section.settings.rating_label }}</span>
+      <span class="agg">{{ section.settings.social_label }} <b>{{ section.settings.social_value }}</b></span>
+    </div>
+  </div>
+  <div class="revrail rv" aria-label="Customer reviews">
+    <div class="revtrack">
+      {% for block in section.blocks %}
+        <article class="glass-2 rcard" {{ block.shopify_attributes }}>
+          <div class="st">★★★★★</div>
+          <h5>{{ block.settings.title }}</h5>
+          <p>{{ block.settings.body }}</p>
+          <div class="who"><span aria-hidden="true">✓</span><b>{{ block.settings.name }}</b><span>· {{ block.settings.product }}</span></div>
+        </article>
+      {% endfor %}
+      {% for block in section.blocks %}
+        <article class="glass-2 rcard" aria-hidden="true">
+          <div class="st">★★★★★</div>
+          <h5>{{ block.settings.title }}</h5>
+          <p>{{ block.settings.body }}</p>
+          <div class="who"><span aria-hidden="true">✓</span><b>{{ block.settings.name }}</b><span>· {{ block.settings.product }}</span></div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name":"Purelane reviews rail",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"That's what they said"},
+    {"type":"text","id":"rating","label":"Rating","default":"4.8"},
+    {"type":"text","id":"rating_label","label":"Rating label","default":"from 8,000+ reviews"},
+    {"type":"text","id":"social_label","label":"Social label","default":"Loved by"},
+    {"type":"text","id":"social_value","label":"Social value","default":"12 lakh+ homes"}
+  ],
+  "blocks":[
+    {"type":"review","name":"Review","settings":[
+      {"type":"text","id":"title","label":"Title","default":"Works like a charm"},
+      {"type":"textarea","id":"body","label":"Review","default":"Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."},
+      {"type":"text","id":"name","label":"Customer","default":"Verified buyer"},
+      {"type":"text","id":"product","label":"Product","default":"Laundry detergent"}
+    ]}
+  ],
+  "presets":[{"name":"Purelane reviews","blocks":[{"type":"review"},{"type":"review","settings":{"title":"Best dishwash ever","body":"Our old dishwash left my hands dry. That stopped after we switched.","name":"Priya","product":"Dishwash gel"}},{"type":"review","settings":{"title":"Sparkling taps again","body":"Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off.","name":"Verified buyer","product":"Tap cleaner"}},{"type":"review","settings":{"title":"Great product, great packaging","body":"Very soft on hands with a lovely fragrance, and it feels good to be using less plastic.","name":"Sunita","product":"Liquid handwash"}}]}]
+}
+{% endschema %}

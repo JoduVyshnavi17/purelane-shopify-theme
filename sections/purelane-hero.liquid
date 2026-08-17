@@ -1,0 +1,84 @@
+<section id="purelane-hero-{{ section.id }}" class="hero" data-scene="1">
+  <div class="hero-grid">
+    <div class="badges glass-2" aria-label="Product promises">
+      <div class="badge"><span class="bi">🌿</span><span>{{ section.settings.badge_1 }}</span></div>
+      <div class="badge"><span class="bi">✓</span><span>{{ section.settings.badge_2 }}</span></div>
+      <div class="badge"><span class="bi">∅</span><span>{{ section.settings.badge_3 }}</span></div>
+    </div>
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">{{ section.settings.heading }}</h1>
+      <div class="rule rv rv-d1"><i></i><span style="color:var(--accent)">✦</span><i></i></div>
+      <p class="lede rv rv-d2">{{ section.settings.subheading }}</p>
+      <div class="hero-cta rv rv-d3">
+        <a class="btn btn-primary" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+      </div>
+      <div class="badgestrip rv rv-d4">
+        <div class="glass-2">🌿<br>{{ section.settings.badge_1 }}</div>
+        <div class="glass-2">✓<br>{{ section.settings.badge_2 }}</div>
+        <div class="glass-2">∅<br>{{ section.settings.badge_3 }}</div>
+      </div>
+    </div>
+
+    <div class="hero-prod" id="heroProd-{{ section.id }}">
+      <div class="hstage" id="hstage-{{ section.id }}">
+        {% for block in section.blocks limit: 3 %}
+          {% assign p = block.settings.product %}
+          <div class="hslide hs{{ forloop.index }}{% if forloop.first %} on{% endif %}" data-n="{{ forloop.index }}" {{ block.shopify_attributes }}>
+            {% if p != blank %}
+              <a href="{{ p.url }}" class="hp {{ block.settings.image_class }} a" aria-label="{{ p.title | escape }}"></a>
+              <div class="hero-real-image">
+                {% if p.featured_image %}
+                  {{ p.featured_image | image_url: width: 700 | image_tag: loading: 'eager', widths: '350,500,700', alt: p.featured_image.alt | default: p.title }}
+                {% endif %}
+              </div>
+              <div class="glass-2 ptag">
+                <span class="lbl">{{ block.settings.label }}</span>
+                <span class="val"><strong>{{ p.price | money_without_trailing_zeros }}</strong>{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span>
+                <span class="cut">{{ block.settings.badge }}</span>
+              </div>
+            {% else %}
+              <div class="purelane-empty">Select a product in the theme editor.</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="hdots" data-purelane-hero-dots>
+        {% for block in section.blocks limit: 3 %}
+          <button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="Show {{ forloop.index }} product"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name":"Purelane hero",
+  "tag":"section",
+  "class":"purelane-hero-section",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Clean\nThat\nLasts"},
+    {"type":"textarea","id":"subheading","label":"Subheading","default":"Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."},
+    {"type":"text","id":"primary_label","label":"Primary button","default":"Shop now"},
+    {"type":"url","id":"primary_link","label":"Primary link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button","default":"How it works"},
+    {"type":"url","id":"secondary_link","label":"Secondary link"},
+    {"type":"text","id":"badge_1","label":"Promise 1","default":"Plant powered"},
+    {"type":"text","id":"badge_2","label":"Promise 2","default":"Safe for kids & pets"},
+    {"type":"text","id":"badge_3","label":"Promise 3","default":"Zero harsh chemicals"}
+  ],
+  "blocks":[
+    {"type":"product","name":"Hero product","limit":3,"settings":[
+      {"type":"product","id":"product","label":"Product"},
+      {"type":"text","id":"label","label":"Offer label","default":"Single bottle"},
+      {"type":"text","id":"badge","label":"Offer badge","default":"33% off"},
+      {"type":"select","id":"image_class","label":"Prototype image style","default":"p-kbtl","options":[
+        {"value":"p-kbtl","label":"Kitchen bottle"},{"value":"p-tbtl","label":"Tall bottle"},{"value":"p-mbtl","label":"Metal bottle"}
+      ]}
+    ]}
+  ],
+  "presets":[{"name":"Purelane hero","blocks":[{"type":"product"},{"type":"product"},{"type":"product"}]}]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+<section class="sec" id="shop" data-scene="3">
+  <div class="wrap">
+    <div class="panel-head rv">
+      <span class="kicker">{{ section.settings.kicker }}</span>
+      <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      <div class="rule"><i></i><span style="color:var(--accent)">✦</span><i></i></div>
+    </div>
+    {% if section.settings.collection != blank %}
+      {% assign collection = section.settings.collection %}
+      <div class="shelf">
+        {% for product in collection.products limit: section.settings.product_limit %}
+          {% assign sold_out = false %}
+          {% if product.available == false %}{% assign sold_out = true %}{% endif %}
+          {% assign badge = product.metafields.purelane.badge.value | default: '' %}
+          {% assign rating = product.metafields.purelane.rating.value | default: '4.8' %}
+          {% assign review_count = product.metafields.purelane.review_count.value | default: '0' %}
+          {% render 'purelane-product-card', product: product, badge: badge, rating: rating, review_count: review_count, sold_out: sold_out %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="glass purelane-empty">Choose a collection in the theme editor.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name":"Purelane shop grid",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"Bestsellers"},
+    {"type":"text","id":"heading","label":"Heading","default":"Loved by 30,000 homes"},
+    {"type":"collection","id":"collection","label":"Product collection"},
+    {"type":"range","id":"product_limit","label":"Products","min":4,"max":12,"step":1,"default":8}
+  ],
+  "presets":[{"name":"Purelane shop grid"}]
+}
+{% endschema %}

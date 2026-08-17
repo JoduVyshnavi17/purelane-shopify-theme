@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "content": "<h1>PURELANE-TROOPOD TEST</h1><p>Homepage is working.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

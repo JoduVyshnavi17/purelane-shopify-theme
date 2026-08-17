@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{% if page_title %}{{ page_title }}{% else %}{{ shop.name }}{% endif %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {{ content_for_header }}
+  {{ 'purelane.css' | asset_url | stylesheet_tag }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="scenes" class="scenes" data-d="1" aria-hidden="true">
+    <div class="scene s1 on"></div><div class="scene s2"></div><div class="scene s3"></div><div class="scene s4"></div>
+    <div class="vig"></div>
+  </div>
+  <div class="purelane-shopify-page">
+    {% sections 'header-group' %}
+    <main id="top">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+  </div>
+  {{ 'purelane.js' | asset_url | script_tag }}
+</body>
+</html>

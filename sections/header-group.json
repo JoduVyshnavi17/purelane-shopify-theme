@@ -1,0 +1,13 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "purelane-header": {
+      "type": "purelane-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "purelane-header"
+  ]
+}

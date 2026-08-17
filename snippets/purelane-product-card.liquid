@@ -1,0 +1,24 @@
+{% assign product = product %}
+<article class="glass card rv{% if sold_out %} purelane-soldout{% endif %}">
+  <a href="{{ product.url }}" class="shot" aria-label="{{ product.title | escape }}">
+    {% if badge != blank %}<span class="pill">{{ badge }}</span>{% endif %}
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 500 | image_tag: class: 'purelane-product-image', loading: 'lazy', widths: '250,350,500', alt: product.featured_image.alt | default: product.title }}
+    {% else %}
+      <span class="purelane-product-image--fallback" aria-hidden="true"></span>
+    {% endif %}
+  </a>
+  <h4><a href="{{ product.url }}">{{ product.title }}</a></h4>
+  <div class="rate"><b>★ {{ rating }}</b> · {{ review_count }} reviews</div>
+  <div class="pr">
+    <strong>{{ product.price | money_without_trailing_zeros }}</strong>
+    {% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s><em>{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% off</em>{% endif %}
+  </div>
+  <form method="post" action="{{ routes.cart_add_url }}" class="purelane-card-form">
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <button class="btn btn-ghost btn-sm" type="submit" {% unless product.available %}disabled{% endunless %}>
+      {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+    </button>
+  </form>
+</article>
